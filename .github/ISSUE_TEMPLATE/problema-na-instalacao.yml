@@ -1,0 +1,40 @@
+name: Problema na instalação
+description: O instalador deu erro ou algo não funcionou depois de instalar
+title: "[Instalação] "
+labels: ["instalação"]
+body:
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde você instalou
+      options:
+        - Steam Deck (Konsole)
+        - Windows (EXECUTAR_PATCH.bat)
+        - Outro Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: opcao
+    attributes:
+      label: Opção usada no menu
+      options:
+        - 1 - Completo
+        - 2 - Tudo sem HDR
+        - 3 - Só a tradução
+        - 4 - Status
+        - 5 ou 6 - HDR
+        - 7 ou 8 - Reverter / estado original
+    validations:
+      required: true
+  - type: textarea
+    id: saida
+    attributes:
+      label: O que apareceu na tela
+      description: Copie o texto do terminal ou mande um print. A opção 4 (status) ajuda bastante.
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu
+      description: O que você esperava e o que aconteceu de fato

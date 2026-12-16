@@ -1,0 +1,3 @@
+O HDR usa o ReShade (crosire) e o Luma HDR (Pumbo/Filoppi).
+Nenhum dos dois e distribuido aqui: o instalador baixa o pacote oficial do Luma
+(que ja inclui o ReShade) em https://github.com/Filoppi/Luma-Framework

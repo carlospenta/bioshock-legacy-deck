@@ -1,0 +1,39 @@
+name: Erro de tradução
+description: Texto errado, estranho, em inglês ou cortado no jogo
+title: "[Tradução] "
+labels: ["tradução"]
+body:
+  - type: dropdown
+    id: jogo
+    attributes:
+      label: Jogo
+      options:
+        - BioShock 1
+        - BioShock 2
+        - BioShock 2 - Minerva's Den
+    validations:
+      required: true
+  - type: input
+    id: onde
+    attributes:
+      label: Onde aparece
+      description: Tela, fase ou situação (ex.: tela de plasmídeo novo, loading de Arcadia, diário do Dr. Steinman)
+    validations:
+      required: true
+  - type: textarea
+    id: atual
+    attributes:
+      label: Texto atual
+      description: Copie o texto como aparece no jogo
+    validations:
+      required: true
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: Sugestão de correção
+      description: Como você acha que deveria ficar
+  - type: textarea
+    id: print
+    attributes:
+      label: Print ou foto
+      description: Arraste a imagem para cá. Ajuda muito a achar o texto certo.

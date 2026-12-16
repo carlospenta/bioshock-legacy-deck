@@ -1,0 +1,35 @@
+PATCH BIOSHOCK 1 e 2 REMASTERED - STEAM DECK / PT-BR
+Traducao PT-BR: Tribo Gamer / Central de Traducoes - revisao e versao Steam Deck: carlospenta - versao 2026-12-16c
+
+O QUE TEM
+  BioShock 1: traducao PT-BR (textos, legendas, config), botoes do Steam Deck,
+              desenho do Steam Deck na tela de Controles e nas telas de carregamento.
+  BioShock 2: traducao PT-BR (textos, config), botoes do Steam Deck.
+  Botoes e controle do Deck vao so para o Deck (no PC, so se voce pedir).
+
+COMO USAR (sempre que a Steam atualizar o BioShock)
+  1. No Deck, Modo Desktop > Konsole:   sudo systemctl start sshd
+  2. No PC, duplo clique em EXECUTAR_PATCH.bat e escolha a opcao.
+     Na primeira vez ele pede a senha do Deck uma unica vez e configura
+     o acesso sem senha para as proximas.
+
+O QUE O SCRIPT FAZ
+  - Confere cada arquivo e so troca o que estiver diferente.
+  - Guarda o original antes de trocar, em <pasta do jogo>\Backup_PatchDeck.
+  - Jogo nao instalado: pula sem erro.
+  - Se a 2K atualizou um arquivo de interface ou de config, NAO substitui
+    (para nao quebrar o jogo) e avisa no final. A traducao dos textos e
+    aplicada mesmo assim, com aviso.
+  - Opcao 4 so mostra o status, sem mexer em nada.
+  - Opcao 5 volta aos originais (tudo, so o visual do Deck ou so a traducao).
+    Se algo der muito errado: Steam > BioShock > Propriedades >
+    Arquivos instalados > Verificar integridade.
+
+IMPORTANTE
+  - Deixe o idioma do jogo em ingles nas propriedades da Steam.
+  - Feche o jogo antes de rodar.
+
+PASTAS
+  arquivos\   arquivos do patch, na mesma estrutura do jogo
+  manifesto.csv  lista dos arquivos e das versoes conhecidas (nao edite)
+  extras\     previas das imagens
