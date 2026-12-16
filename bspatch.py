@@ -20,6 +20,10 @@ BKDIR = "Backup_PatchDeck"
 OLDDIRS = ["Backup_Original", "Backup_Botoes_Original", "Backup_ControleDeck_Original"]
 JOGOS = ["BioShock Remastered", "BioShock 2 Remastered"]
 HDR_MARCA = ".hdr_patch_bioshock"
+HDR_MARCAS_ANTIGAS = [".hdr_patch_carlos"]  # versoes anteriores do script de HDR
+
+def hdr_instalado(d):
+    return any(os.path.isfile(os.path.join(d, m)) for m in [HDR_MARCA] + HDR_MARCAS_ANTIGAS)
 LUMA_URL = "https://github.com/Filoppi/Luma-Framework/releases/latest/download/Luma-BioShock_Series-x32.zip"
 HDR_TRECHO = 'WINEDLLOVERRIDES="dxgi=n,b" DXVK_HDR=1'
 HDR_OPCOES = HDR_TRECHO + " %command%"
@@ -224,7 +228,7 @@ def hdr(adicionar):
     d = os.path.join(jogos["BioShock Remastered"], "Build", "Final")
     if not os.path.isdir(d): print(cor(VERMELHO, t(f"Pasta nao encontrada: {d}", f"Folder not found: {d}"))); return
     if adicionar:
-        if os.path.isfile(os.path.join(d, "dxgi.dll")) and not os.path.isfile(os.path.join(d, HDR_MARCA)):
+        if os.path.isfile(os.path.join(d, "dxgi.dll")) and not hdr_instalado(d):
             os.replace(os.path.join(d, "dxgi.dll"), os.path.join(d, "dxgi.dll.antes_do_hdr"))
         print(t("Baixando o Luma HDR do repositorio oficial (Filoppi/Luma-Framework)...",
                 "Downloading Luma HDR from the official repository (Filoppi/Luma-Framework)..."))
@@ -260,11 +264,11 @@ def hdr(adicionar):
                            " - Optional: to tune HDR brightness, map a back button (L4) to the Home key in BioShock's\n"
                            "   controller layout. It opens the ReShade menu > Add-ons > Luma.")))
     else:
-        if not os.path.isfile(os.path.join(d, HDR_MARCA)): print(t("O HDR nao esta instalado.", "HDR is not installed.")); return
+        if not hdr_instalado(d): print(t("O HDR nao esta instalado.", "HDR is not installed.")); return
         lista_luma = os.path.join(d, ".hdr_arquivos_luma")
         extras = []
         if os.path.isfile(lista_luma): extras = [l.strip() for l in open(lista_luma) if l.strip()]
-        for f in ["dxgi.dll", "Luma-BioShock Series.addon", "ReShade.ini", "ReShade.log", "ReShade.log1", HDR_MARCA, ".hdr_arquivos_luma"] + extras:
+        for f in ["dxgi.dll", "Luma-BioShock Series.addon", "ReShade.ini", "ReShade.log", "ReShade.log1", HDR_MARCA, ".hdr_arquivos_luma"] + HDR_MARCAS_ANTIGAS + extras:
             try: os.remove(os.path.join(d, f))
             except OSError: pass
         for pasta in ["Luma", "reshade-shaders"] + sorted({e.split("/")[0] for e in extras if "/" in e}):
@@ -279,7 +283,7 @@ def hdr(adicionar):
 def hdr_status(jogos):
     if "BioShock Remastered" not in jogos: return
     d = os.path.join(jogos["BioShock Remastered"], "Build", "Final")
-    on = os.path.isfile(os.path.join(d, HDR_MARCA))
+    on = hdr_instalado(d)
     print(cor(VERDE if on else CINZA, f"  {'BioShock Remastered':<22} {'HDR (Luma + ReShade)':<32} "
               + (t("instalado", "installed") if on else t("nao instalado", "not installed"))))
 
