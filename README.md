@@ -28,7 +28,7 @@ Patch para **BioShock: Legacy Edition** e **BioShock 2: Legacy Edition** (Steam)
 3. Abra o **Konsole** e cole:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/carlospenta/bioshock-legacy-ptbr-deck/main/instalar.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/carlospenta/bioshock-legacy-deck/main/instalar.sh)
 ```
 
 O script baixa a versão mais recente, encontra os jogos sozinho (inclusive no cartão SD) e abre o menu:
@@ -115,7 +115,7 @@ Your game text stays in English: the translation is only installed in Portuguese
 2. Open **Konsole** and paste:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/carlospenta/bioshock-legacy-ptbr-deck/main/instalar.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/carlospenta/bioshock-legacy-deck/main/instalar.sh)
 ```
 
 The menu follows your Steam language. If your Steam is in English, it shows:

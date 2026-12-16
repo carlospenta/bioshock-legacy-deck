@@ -351,7 +351,7 @@ def finalizar():
 def baixar_luma():
     import tempfile, urllib.request, zipfile
     fd, tmp = tempfile.mkstemp(suffix=".zip"); os.close(fd)
-    req = urllib.request.Request(LUMA_URL, headers={"User-Agent": "bioshock-legacy-ptbr-deck"})
+    req = urllib.request.Request(LUMA_URL, headers={"User-Agent": "bioshock-legacy-deck"})
     with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f: shutil.copyfileobj(r, f)
     if not zipfile.is_zipfile(tmp): raise RuntimeError("zip invalido / invalid zip")
     return tmp

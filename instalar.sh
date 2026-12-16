@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # BioShock Legacy PT-BR + Steam Deck - instalador rapido
 # Uso no Konsole do Steam Deck:
-#   bash <(curl -fsSL https://raw.githubusercontent.com/carlospenta/bioshock-legacy-ptbr-deck/main/instalar.sh)
+#   bash <(curl -fsSL https://raw.githubusercontent.com/carlospenta/bioshock-legacy-deck/main/instalar.sh)
 set -euo pipefail
-REPO="carlospenta/bioshock-legacy-ptbr-deck"
+REPO="carlospenta/bioshock-legacy-deck"
 ASSET="pacote.tar.gz"
-DEST="$HOME/.local/share/bioshock-ptbr"
+DEST="$HOME/.local/share/bioshock-legacy-deck"
+rm -rf "$HOME/.local/share/bioshock-ptbr"  # pasta da versao anterior do instalador
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
 echo "== BioShock Legacy PT-BR + Steam Deck =="
