@@ -202,7 +202,7 @@ def resumo(planos, sim):
         for x in g:
             n = os.path.basename(x["m"]["arquivo"])
             if x["res"].startswith("ERRO"): print(cor(VERMELHO, f"      {n}: {x['res']}"))
-            if x["nota"]: print(cor(AMARELO, f"      {n}: {x['nota']}"))
+            if x["nota"]: print(cor(AMARELO if x["aviso"] else CINZA, f"      {n}: {x['nota']}"))
 
 def processar(modo, visual=True, filtro="tudo", sim=False, apenas_visual=False):
     man = manifesto(); conferir_pacote(man)
