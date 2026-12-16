@@ -1,5 +1,9 @@
 # BioShock 1 e 2 Legacy Edition: PT-BR + Steam Deck
 
+**[🇧🇷 Português](#portugues) · [🇺🇸 English](#english)**
+
+<a id="portugues"></a>
+
 Patch para **BioShock: Legacy Edition** e **BioShock 2: Legacy Edition** (Steam) que deixa os jogos com cara de versão nativa do Steam Deck, em português do Brasil:
 
 - **Tradução PT-BR revisada e adaptada à Legacy Edition.** Inclui legendas, diários, menus, dicas de loading e textos novos da Legacy. Também corrige erros de tradução, frases literais e nomes trocados. Os nomes próprios de lugares ficam no original: Neptune's Bounty, Fort Frolic, Fontaine Futuristics, Pauper's Drop etc.
@@ -16,8 +20,6 @@ Patch para **BioShock: Legacy Edition** e **BioShock 2: Legacy Edition** (Steam)
 
 ![Controle do Steam Deck nas telas do jogo](imagens/preview_controle_deck.jpg)
 
-
-> **English speakers:** this patch also works without the translation. See [English](#english) below.
 
 ---
 
@@ -62,6 +64,30 @@ Escolha a opção **1** (completo) ou a **5** (só o HDR). O instalador faz tudo
 
 A opção **6** remove o HDR e limpa as opções de inicialização.
 
+## Configurações usadas no Deck de teste
+
+O patch foi testado em um **Steam Deck OLED** com o BioShock 1 nesta configuração. Ela renderiza o jogo acima da resolução da tela (supersampling), o que reduz o serrilhado, e segura 45 FPS estáveis mesmo em áreas pesadas como o Arcadia.
+
+| Ajuste | Valor |
+|---|---|
+| Resolução do jogo | 1920x1200 (supersampling) |
+| Limite de FPS | 45 |
+| Taxa de atualização | 90 Hz |
+| TDP | 10 W |
+| Modo de dimensionamento | Automático |
+| Filtro de dimensionamento | Linear |
+| HDR | Ligado (Luma HDR, opção 1 do instalador) |
+
+**Passo a passo:**
+
+1. Na Biblioteca, abra o BioShock > engrenagem > **Propriedades > Geral > Resolução do jogo** e escolha **1920x1200**.
+2. Abra o jogo e, nas opções de vídeo, escolha a resolução **1920x1200**. Se ela não aparecer, feche o jogo e abra de novo.
+3. Com o jogo aberto, aperte o botão **...** e vá na aba **Desempenho** (ícone da bateria). Ative **Usar perfil por jogo**, para que isso valha só para o BioShock.
+4. Ajuste **Limite de FPS: 45**, **Taxa de atualização: 90 Hz** e **TDP: 10 W**. Com 45 FPS em 90 Hz, cada quadro fica o mesmo tempo na tela e o movimento fica mais liso.
+5. Ainda em Desempenho, deixe **Modo de dimensionamento: Automático** e **Filtro de dimensionamento: Linear**. FSR, NIS e Pixel servem para ampliar a imagem e não ajudam quando ela é reduzida.
+
+Com 9 W de TDP o FPS já caía em áreas pesadas, então 10 W é o mínimo para essa resolução. Se quiser mais bateria, use **1600x1000**: o serrilhado melhora menos, mas dá para baixar o TDP.
+
 ## Instalar no PC (Windows)
 
 1. Nesta página, clique em **Code > Download ZIP** e extraia.
@@ -98,7 +124,11 @@ BioShock é marca registrada da Take-Two Interactive / 2K. Este é um projeto de
 
 ---
 
+<a id="english"></a>
+
 ## English
+
+**[🇧🇷 Português](#portugues)**
 
 **BioShock: Legacy Edition and BioShock 2: Legacy Edition, Steam Deck edition.** The language-neutral part of this patch works for any player:
 
@@ -135,3 +165,26 @@ To force the language, add `--en` or `--pt` at the end of the command.
 
 Run it again whenever Steam updates BioShock. Option 6 (or Steam's "Verify integrity of game files") brings the game back to its original state.
 
+### Settings used on the test Deck
+
+Tested on a **Steam Deck OLED** running BioShock 1 with these settings. The game renders above the screen resolution (supersampling) for less aliasing, and holds a steady 45 FPS even in heavy areas like Arcadia.
+
+| Setting | Value |
+|---|---|
+| Game resolution | 1920x1200 (supersampling) |
+| Framerate limit | 45 |
+| Refresh rate | 90 Hz |
+| TDP | 10 W |
+| Scaling mode | Auto |
+| Scaling filter | Linear |
+| HDR | On (Luma HDR, installer option 1) |
+
+**Step by step:**
+
+1. In your Library, open BioShock > gear > **Properties > General > Game resolution** and pick **1920x1200**.
+2. Launch the game and select **1920x1200** in its video options. If it's not listed, close the game completely and start it again.
+3. With the game running, press the **...** button and open the **Performance** tab (battery icon). Turn on **Use per-game profile** so this only applies to BioShock.
+4. Set **Framerate limit: 45**, **Refresh rate: 90 Hz** and **TDP: 10 W**. At 45 FPS on 90 Hz every frame stays on screen for the same time, so motion is smoother.
+5. Still in Performance, set **Scaling mode: Auto** and **Scaling filter: Linear**. FSR, NIS and Pixel are meant for upscaling and don't help when the image is downscaled.
+
+At 9 W the framerate already dropped in heavy areas, so 10 W is the minimum at this resolution. For longer battery life, use **1600x1000**: less anti-aliasing benefit, but you can lower the TDP.
