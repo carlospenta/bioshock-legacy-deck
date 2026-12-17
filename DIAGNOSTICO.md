@@ -32,6 +32,17 @@ Junta versão do jogo, somas dos arquivos e cópias numa pasta `~/bs_diag`. Não
 cd "$(find ~/.local/share/Steam/steamapps/common /run/media -maxdepth 5 -type d -name 'BioShock Remastered' 2>/dev/null | head -1)" && P=ContentBaked/pc && B=Backup_PatchDeck/ContentBaked/pc && mkdir -p ~/bs_diag && { date; pwd; grep -h buildid ../../appmanifest_409710.acf; md5sum $P/ConfigINI.IBF $P/Localizedint.lbf $B/* ~/ConfigINI_patch.IBF ~/Localizedint_patch.lbf Build/Final/*.exe 2>&1; ls -la $P $B; } > ~/bs_diag/info.txt 2>&1; cp -f ~/ConfigINI_patch.IBF ~/Localizedint_patch.lbf $B/ConfigINI.IBF ~/bs_diag/ 2>/dev/null; echo PRONTO_PASSO_3; head -20 ~/bs_diag/info.txt
 ```
 
+## Passo 4 · Testar a versão anterior da tradução
+
+A tradução atual só mudou maiúsculas/minúsculas em relação à anterior. Este passo baixa a versão anterior (a de antes desse ajuste) e coloca no jogo.
+
+```bash
+cd "$(find ~/.local/share/Steam/steamapps/common /run/media -maxdepth 5 -type d -name 'BioShock Remastered' 2>/dev/null | head -1)" && P=ContentBaked/pc && curl -fL -o /tmp/lbf_antes.lbf "https://raw.githubusercontent.com/carlospenta/bioshock-legacy-deck/diagnostico/diag/Localizedint_antes_maiusculas.lbf" && [ "$(md5sum /tmp/lbf_antes.lbf | cut -c1-32)" = 0aa45dd47b087dab15817f720b746247 ] && cp /tmp/lbf_antes.lbf $P/Localizedint.lbf && echo PRONTO_PASSO_4
+```
+
+- **Abriu:** o problema está no ajuste de maiúsculas. Continue jogando assim (tradução completa).
+- **Não abriu:** o problema é algum texto traduzido em geral. Volte ao Passo 2 para jogar.
+
 ## Desfazer este teste
 
 Volta os dois arquivos para a versão do patch (como estava antes do Passo 1).
