@@ -1,5 +1,5 @@
 PATCH BIOSHOCK 1 e 2 REMASTERED - STEAM DECK / PT-BR
-Traducao PT-BR: Tribo Gamer / Central de Traducoes - revisao e versao Steam Deck: carlospenta - versao 2026-12-16d
+Traducao PT-BR: Tribo Gamer / Central de Traducoes - revisao e versao Steam Deck: carlospenta - versao 2026-12-17a
 
 O QUE TEM
   BioShock 1: traducao PT-BR (textos, legendas, config), botoes do Steam Deck,
