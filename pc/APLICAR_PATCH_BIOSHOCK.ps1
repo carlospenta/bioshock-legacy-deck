@@ -12,7 +12,7 @@
 #  No Steam Deck, antes (Modo Desktop > Konsole):  sudo systemctl start sshd
 # =====================================================================
 $ErrorActionPreference = "Continue"
-$VERSAO = "2026-12-17a"
+$VERSAO = "2026-12-18a"
 $Raiz = $PSScriptRoot
 $Arq = Join-Path $Raiz "arquivos"
 if (-not (Test-Path (Join-Path $Raiz "manifesto.csv"))) { $Raiz = Split-Path $Raiz; $Arq = Join-Path $Raiz "arquivos" }
